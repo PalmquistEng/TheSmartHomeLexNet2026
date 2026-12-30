@@ -3,7 +3,7 @@
     internal class Refrigerator
     {
         private int _temperatureCelsius;
-;       private const double PowerConsumptionKWh = 3.6;
+        private const double PowerConsumptionKWh = 3.6;
         public string Brand { get; init; }
         public int TemperatureCelsius 
         { 

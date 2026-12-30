@@ -9,17 +9,23 @@ Lägg `Reflektioner.md` i roten av ditt Git-repo och fyll i filen medan du arbet
 - Har du redan svarat i en kodkommentar? Hänvisa till fil och metod här så räcker det.
 - Gör del 1–10, del 15 och de avslutande frågorna. Del 11–14 är frivilliga.
 
+**Hur skulle du göra om du ville lägga alla fyra objekten i en och samma lista?
+Skapa ett interface som alla klasser får implementera, sen deklarera type i listan som interfacet.
+
 ## Del 1 – Bygg problemet först
 
 **Vad är skillnaden mellan `device is Washer` och `(Washer)device`?** Vad händer om du försöker casta ett kylskåp till en tvättmaskin via en variabel av typen `object`?
 
-_Mitt svar_
+"device is Washer" är en typkontroll och (Washer)device är en explicit casting av ett object till Washer
+Om jag försöker casta ett kylskåp till tvättmaskin kommer programmet kasta en exception av typ InvalidCastException. 
 
 **Varför fungerar `washer.StartWash()` när `device.StartWash()` inte gör det?** Hur många tvättmaskiner finns det i exemplet? Jämför med `device is Washer washer`.
 
-_Mitt svar_
+device är en variabel av typen object och har ingen metod som heter StartWash(), variabeln washer som är en Washer har däremot en metod StartWash.
+Det finns en tvättmaskin, "device is Washer washer" är bättre att använda gör både en kontroll att typen är rätt, skapar en variabel om den är korrekt.
 
 **Innan du går vidare** – vilka två metoder tror du att du behöver ändra för att lägga till en kaffebryggare?
+RunMorningRoutine() och ReportAllEnergy() men den behöver också läggas till devices listan
 
 _Mitt svar_
 

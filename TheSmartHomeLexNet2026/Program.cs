@@ -8,12 +8,15 @@ namespace TheSmartHomeLexNet2026
         {
             List<object> devices = new List<object>();
             // TODO: Skapa en av varje apparat och lägg dem i devices.
+            devices.Add(new Washer("LG", 9));
+            devices.Add(new Refrigerator("Samsung", 4));
+            devices.Add(new Oven("Electrolux", 250));
+            devices.Add(new RobotVacuum("Xiaomi", 80));
+
             RunMorningRoutine(devices);
             Console.WriteLine();
             ReportAllEnergy(devices);
 
-
-            Refrigerator refrigirator = new Refrigerator(Brand: "Samsung", Temperature: 4);
         }
         static void RunMorningRoutine(List<object> devices)
         {
@@ -21,6 +24,26 @@ namespace TheSmartHomeLexNet2026
             {
                 // TODO: Kontrollera typen med is.
                 // Casta till rätt typ och anropa start- och stoppmetoden.
+                if (device is Washer washer)
+                {
+                    washer.StartWash();
+                    washer.StopWash();
+                }
+                if (device is Refrigerator refrigerator)
+                {
+                    refrigerator.StartCooling();
+                    refrigerator.StopCooling();
+                }
+                if (device is Oven oven)
+                {
+                    oven.StartHeating();
+                    oven.StopHeating();
+                }
+                if (device is RobotVacuum robotVacuum)
+                {
+                    robotVacuum.StartCleaning();
+                    robotVacuum.StopCleaning();
+                }
             }
         }
         static void ReportAllEnergy(List<object> devices)
@@ -28,7 +51,22 @@ namespace TheSmartHomeLexNet2026
             foreach (object device in devices)
             {
                 // TODO: Kontrollera typen och casta.
-                // Anropa rätt metod för att skriva ut energiförbrukningen.
+                if (device is Washer washer)
+                {
+                    washer.PrintWashEnergy();
+                }
+                if (device is Refrigerator refrigerator)
+                {
+                    refrigerator.PrintCoolingEnergy();
+                }
+                if (device is Oven oven)
+                {
+                    oven.PrintHeatingEnergy();
+                }
+                if (device is RobotVacuum robotVacuum)
+                {
+                    robotVacuum.PrintCleaningEnergy();
+                }
             }
         }
     }
