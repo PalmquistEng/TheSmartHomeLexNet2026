@@ -14,6 +14,12 @@ namespace TheSmartHomeLexNet2026
             devices.Add(new RobotVacuum("Xiaomi", 80));
             devices.Add(new CoffeeMachine("Moccamaster", 6));
 
+            Appliance appliance = new Appliance("LG", "hall")
+            {
+                IsOn = true
+            };
+
+
             RunMorningRoutine(devices);
             Console.WriteLine();
             ReportAllEnergy(devices);

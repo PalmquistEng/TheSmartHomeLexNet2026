@@ -46,18 +46,18 @@ Kompilatorn klagade på detta
 object' does not contain a definition for 'TurnOn' and no accessible extension method 'TurnOn' 
 accepting a first argument of type 'object' could be found (are you missing a using directive or an assembly reference?)
 
-
-- [ ] Jag har återställt den fungerande loopen och gjort en commit i Git som jag kan gå tillbaka till i del 7.
+- [X] Jag har återställt den fungerande loopen och gjort en commit i Git som jag kan gå tillbaka till i del 7.
 
 ## Del 3 – Refaktorera till polymorfism
 
 **Vad hör hemma i `Appliance`?** Ge ett exempel på något som alla apparater har gemensamt och något som hör till en viss apparat.
 
-_Mitt svar_
+Start och stop samt energiförbrukning är något som är gemensamt.
 
 **Vad hände när du försökte ändra `IsOn` direkt i `Main`?** Hur kan du ändra apparatens tillstånd via dess metoder?
 
-_Mitt svar_
+Det går inte att göra, IsOn har protected set vilket innebär att bara Appliance klassen eller ärvda klasser kan ändra detta property.
+Det finns metoder TurnOn och TurnOff som kan slå på och av en apparat.
 
 ## Del 4 – Låt apparaterna ärva från Appliance
 
