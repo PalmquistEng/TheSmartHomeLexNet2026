@@ -6,9 +6,24 @@ namespace TheSmartHomeLexNet2026.Appliances
 {
     internal class Oven
     {
-        private const double EnergyConsumptionKWh = 2.5;
+        private int _maxTemperatureCelsius;
+        private const double PowerConsumptionKWh = 2.5;
         public string Brand { get; init; }
-        public int MaxTemperatureCelsius { get; init; }
+        public int MaxTemperatureCelsius 
+        {
+            get 
+            {
+                return _maxTemperatureCelsius;
+            }
+            private set 
+            {
+                if (value < 0)
+                {
+                    throw new ArgumentOutOfRangeException(nameof(value), "Max temperature value must be greater than 0");
+                }
+                _maxTemperatureCelsius = value;
+            }
+        }
 
         public Oven(string brand, int maxTemperatureCelsius)
         {
@@ -28,7 +43,7 @@ namespace TheSmartHomeLexNet2026.Appliances
 
         public void PrintHeatingEnergy()
         {
-            Console.WriteLine($"Oven {Brand}: Power consumption is {EnergyConsumptionKWh} kWh");
+            Console.WriteLine($"Oven {Brand}: Power consumption is {PowerConsumptionKWh} kWh");
         }
     }
 }

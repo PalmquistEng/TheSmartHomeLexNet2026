@@ -2,9 +2,25 @@
 {
     internal class Washer
     {
-        private const double EnergyConsumptionKWh = 1.2;
+        private int _capacityKg;
+        private const double PowerConsumptionKWh = 1.2;
         public string Brand { get; init; }
-        public int CapacityKg { get; init; }
+        public int CapacityKg 
+        {
+            get
+            {
+                return _capacityKg;
+            }
+            private set
+            {
+                if (value < 0)
+                {
+                    throw new ArgumentOutOfRangeException(nameof(value), "Capacity (Kg) value must be greater than 0");
+                }
+                _capacityKg = value;
+            }
+
+        }
 
         public Washer(string brand, int capacityKg)
         {
@@ -24,7 +40,7 @@
 
         public void PrintWashEnergy()
         {
-            Console.WriteLine($"Washer {Brand}: Power consumtion is {EnergyConsumptionKWh} kWh");
+            Console.WriteLine($"Washer {Brand}: Power consumtion is {PowerConsumptionKWh} kWh");
         }
 
     }

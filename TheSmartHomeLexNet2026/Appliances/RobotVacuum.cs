@@ -6,9 +6,24 @@ namespace TheSmartHomeLexNet2026.Appliances
 {
     internal class RobotVacuum
     {
-        private const double EnergyConsumptionKWh = 0.4;
+        private int _batteryLevelPercentage;
+        private const double PowerConsumptionKWh = 0.4;
         public string Brand { get; init; }
-        public int BatteryLevelPercentage { get; protected set; }
+        public int BatteryLevelPercentage 
+        { 
+            get 
+            {
+                return _batteryLevelPercentage;
+            }
+            private set
+            { 
+                if (value < 0 || value > 100)
+                {
+                    throw new ArgumentOutOfRangeException(nameof(value), "Battery level must have a value between 0 to 100");
+                }
+                _batteryLevelPercentage = value;
+            } 
+        }
 
         public RobotVacuum(string brand, int batteryLevelPercentage)
         {
@@ -28,7 +43,7 @@ namespace TheSmartHomeLexNet2026.Appliances
 
         public void PrintCleaningEnergy()
         {
-            Console.WriteLine($"Robot vacuum cleaner {Brand}: Power consumtion is {EnergyConsumptionKWh} kWh");
+            Console.WriteLine($"Robot vacuum cleaner {Brand}: Power consumtion is {PowerConsumptionKWh} kWh");
         }
     }
 }
