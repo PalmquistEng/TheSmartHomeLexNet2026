@@ -31,12 +31,12 @@ namespace TheSmartHomeLexNet2026.Appliances
             BatteryLevelPercentage = batteryLevelPercentage;
         }
 
-        public void StartCleaning()
+        public void TurnOn()
         {
             Console.WriteLine($"Robot vacuum cleaner {Brand}: Cleaning started");
         }
 
-        public void StopCleaning()
+        public void TurnOff()
         {
             Console.WriteLine($"Robot vacuum cleaner {Brand}: Cleaning stopped");
         }

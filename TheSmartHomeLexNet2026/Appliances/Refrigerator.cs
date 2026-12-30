@@ -27,12 +27,12 @@
             TemperatureCelsius = temperatureCelsius;
         }
 
-        public void StartCooling()
+        public void TurnOn()
         {
             Console.WriteLine($"Refrigirator {Brand}: Cooling started");
         }
 
-        public void StopCooling()
+        public void TurnOff()
         {
             Console.WriteLine($"Refrigirator {Brand}: Cooling stopped");
         }

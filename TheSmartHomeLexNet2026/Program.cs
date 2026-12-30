@@ -12,6 +12,7 @@ namespace TheSmartHomeLexNet2026
             devices.Add(new Refrigerator("Samsung", 4));
             devices.Add(new Oven("Electrolux", 250));
             devices.Add(new RobotVacuum("Xiaomi", 80));
+            devices.Add(new CoffeeMachine("Moccamaster", 6));
 
             RunMorningRoutine(devices);
             Console.WriteLine();
@@ -27,26 +28,32 @@ namespace TheSmartHomeLexNet2026
                 if (device is Washer)
                 {
                     Washer washer = (Washer)device; // explicit casting
-                    washer.StartWash();
-                    washer.StopWash();
+                    washer.TurnOn();
+                    washer.TurnOff();
                 }
                 if (device is Refrigerator)
                 {
                     Refrigerator refrigerator = (Refrigerator)device;
-                    refrigerator.StartCooling();
-                    refrigerator.StopCooling();
+                    refrigerator.TurnOn();
+                    refrigerator.TurnOff();
                 }
                 if (device is Oven)
                 {
                     Oven oven = (Oven)device;
-                    oven.StartHeating();
-                    oven.StopHeating();
+                    oven.TurnOn();
+                    oven.TurnOff();
                 }
                 if (device is RobotVacuum)
                 {
                     RobotVacuum robotVacuum = (RobotVacuum)device;
-                    robotVacuum.StartCleaning();
-                    robotVacuum.StopCleaning();
+                    robotVacuum.TurnOn();
+                    robotVacuum.TurnOff();
+                }
+                if (device is CoffeeMachine)
+                {
+                    CoffeeMachine coffeeMachine = (CoffeeMachine)device;
+                    coffeeMachine.TurnOn();
+                    coffeeMachine.TurnOff();
                 }
             }
         }
@@ -70,6 +77,10 @@ namespace TheSmartHomeLexNet2026
                 if (device is RobotVacuum robotVacuum)
                 {
                     robotVacuum.PrintCleaningEnergy();
+                }
+                if (device is CoffeeMachine coffeeMachine)
+                {
+                    coffeeMachine.PrintBrewingEnergy();
                 }
             }
         }

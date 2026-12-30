@@ -39,7 +39,13 @@ _Mitt svar_
 
 **Räckte det att byta namn på metoderna?** Vad trodde du? Vad sa kompilatorn om den gemensamma loopen och varför?
 
-_Mitt svar_
+Nej det räcker inte att byta namn på metoderna, device är ett object typ och de nya metodnamnen finns inte där heller.
+Det förstod jag innan. 
+
+Kompilatorn klagade på detta
+object' does not contain a definition for 'TurnOn' and no accessible extension method 'TurnOn' 
+accepting a first argument of type 'object' could be found (are you missing a using directive or an assembly reference?)
+
 
 - [ ] Jag har återställt den fungerande loopen och gjort en commit i Git som jag kan gå tillbaka till i del 7.
 

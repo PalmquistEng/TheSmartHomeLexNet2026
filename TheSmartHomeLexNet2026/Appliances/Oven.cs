@@ -31,12 +31,12 @@ namespace TheSmartHomeLexNet2026.Appliances
             MaxTemperatureCelsius = maxTemperatureCelsius;
         }
 
-        public void StartHeating()
+        public void TurnOn()
         {
             Console.WriteLine($"Oven {Brand}: Heating started");
         }
 
-        public void StopHeating()
+        public void TurnOff()
         {
             Console.WriteLine($"Oven {Brand}: Heating is stopped");
         }
