@@ -1,10 +1,9 @@
 ﻿namespace TheSmartHomeLexNet2026.Appliances
 {
-    internal class Washer
+    internal class Washer : Appliance
     {
         private int _capacityKg;
         private const double PowerConsumptionKWh = 1.2;
-        public string Brand { get; init; }
         public int CapacityKg 
         {
             get
@@ -19,23 +18,17 @@
                 }
                 _capacityKg = value;
             }
-
         }
 
-        public Washer(string brand, int capacityKg)
+        public Washer(string brand, string room, int capacityKg) : base(brand, room)
         {
-            Brand = brand;
             CapacityKg = capacityKg;
         }
 
-        public void TurnOn()
+        public override void TurnOn()
         {
+            base.TurnOn();
             Console.WriteLine($"Washer {Brand}: Washing started");
-        }
-
-        public void TurnOff()
-        {
-            Console.WriteLine($"Washer {Brand}: Washing stopped");
         }
 
         public void PrintWashEnergy()
@@ -43,5 +36,13 @@
             Console.WriteLine($"Washer {Brand}: Power consumtion is {PowerConsumptionKWh} kWh");
         }
 
+        public override string GetInfo()
+        {
+            return $"{base.GetInfo()}, capacity: {CapacityKg} kg";
+        }
+        public override double GetDailyEnergyUsage()
+        {
+            return PowerConsumptionKWh;
+        }
     }
 }

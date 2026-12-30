@@ -63,16 +63,18 @@ Det finns metoder TurnOn och TurnOff som kan slå på och av en apparat.
 
 **Vad gör `base(brand, room)` i konstruktorn?** Vad gör `base.TurnOn()` i startmetoden?
 
-_Mitt svar_
+base(brand, room) sätter brand och room i basklassens properties i Appliance.  
+base.TurnOn() är en metod i basklassen som sätter IsOn propertyt till true
 
 | Test med en ny tvättmaskin | Min gissning före testet | Vad skrevs ut? | Värdet på `IsOn` efter start |
 | --- | --- | --- | --- |
 | Med `base.TurnOn()` | | | |
 | Utan `base.TurnOn()` | | | |
+Med base.TurnOn() skrevs true ut, IsOn sätts till true, utan skrevs false ut, IsOn är false, jag hade gissat samma.
+
 
 **Hur förklarar du resultatet?** Vilken metod kunde du ta bort från en subklass och ändå anropa? Var fanns koden som kördes?
-
-_Mitt svar_
+TurnOff metoden kunde tas bort och istället använda den ärvda stop metoden från basklassen.
 
 ## Del 5 – Använd en polymorf lista
 

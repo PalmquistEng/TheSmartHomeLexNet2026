@@ -4,11 +4,10 @@ using System.Text;
 
 namespace TheSmartHomeLexNet2026.Appliances
 {
-    internal class RobotVacuum
+    internal class RobotVacuum : Appliance
     {
         private int _batteryLevelPercentage;
         private const double PowerConsumptionKWh = 0.4;
-        public string Brand { get; init; }
         public int BatteryLevelPercentage 
         { 
             get 
@@ -25,25 +24,35 @@ namespace TheSmartHomeLexNet2026.Appliances
             } 
         }
 
-        public RobotVacuum(string brand, int batteryLevelPercentage)
+        public RobotVacuum(string brand, string room, int batteryLevelPercentage) : base(brand, room)
         {
-            Brand = brand;
             BatteryLevelPercentage = batteryLevelPercentage;
         }
 
-        public void TurnOn()
+        public override void TurnOn()
         {
+            IsOn = true;
             Console.WriteLine($"Robot vacuum cleaner {Brand}: Cleaning started");
         }
 
-        public void TurnOff()
+        public override void TurnOff()
         {
+            IsOn = false;
             Console.WriteLine($"Robot vacuum cleaner {Brand}: Cleaning stopped");
         }
 
         public void PrintCleaningEnergy()
         {
             Console.WriteLine($"Robot vacuum cleaner {Brand}: Power consumtion is {PowerConsumptionKWh} kWh");
+        }
+
+        public override string GetInfo()
+        {
+            return $"{base.GetInfo()}, battery level: {BatteryLevelPercentage} %";
+        }
+        public override double GetDailyEnergyUsage()
+        {
+            return PowerConsumptionKWh;
         }
     }
 }

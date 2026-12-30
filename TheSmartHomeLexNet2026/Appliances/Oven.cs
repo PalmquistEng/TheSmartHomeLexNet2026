@@ -4,11 +4,10 @@ using System.Text;
 
 namespace TheSmartHomeLexNet2026.Appliances
 {
-    internal class Oven
+    internal class Oven : Appliance
     {
         private int _maxTemperatureCelsius;
         private const double PowerConsumptionKWh = 2.5;
-        public string Brand { get; init; }
         public int MaxTemperatureCelsius 
         {
             get 
@@ -25,25 +24,34 @@ namespace TheSmartHomeLexNet2026.Appliances
             }
         }
 
-        public Oven(string brand, int maxTemperatureCelsius)
+        public Oven(string brand, string room, int maxTemperatureCelsius) : base(brand, room)
         {
-            Brand = brand;
             MaxTemperatureCelsius = maxTemperatureCelsius;
         }
 
-        public void TurnOn()
+        public override void TurnOn()
         {
+            base.TurnOn();
             Console.WriteLine($"Oven {Brand}: Heating started");
         }
 
-        public void TurnOff()
+        public override void TurnOff()
         {
+            base.TurnOff();
             Console.WriteLine($"Oven {Brand}: Heating is stopped");
         }
 
         public void PrintHeatingEnergy()
         {
             Console.WriteLine($"Oven {Brand}: Power consumption is {PowerConsumptionKWh} kWh");
+        }
+        public override string GetInfo()
+        {
+            return base.GetInfo();
+        }
+        public override double GetDailyEnergyUsage()
+        {
+            return PowerConsumptionKWh;
         }
     }
 }

@@ -1,10 +1,9 @@
 ﻿namespace TheSmartHomeLexNet2026.Appliances
 {
-    internal class Refrigerator
+    internal class Refrigerator : Appliance
     {
         private int _temperatureCelsius;
         private const double PowerConsumptionKWh = 3.6;
-        public string Brand { get; init; }
         public int TemperatureCelsius 
         { 
             get
@@ -21,19 +20,20 @@
             }    
         }
 
-        public Refrigerator(string brand, int temperatureCelsius)
+        public Refrigerator(string brand, string room, int temperatureCelsius) : base(brand,room)
         {
-            Brand = brand;
             TemperatureCelsius = temperatureCelsius;
         }
 
-        public void TurnOn()
+        public override void TurnOn()
         {
+            base.TurnOn();
             Console.WriteLine($"Refrigirator {Brand}: Cooling started");
         }
 
-        public void TurnOff()
+        public override void TurnOff()
         {
+            IsOn = false;
             Console.WriteLine($"Refrigirator {Brand}: Cooling stopped");
         }
 
@@ -41,6 +41,13 @@
         {
             Console.WriteLine($"Refrigirator {Brand}: Power consumption is {PowerConsumptionKWh} kWh");
         }
-
+        public override string GetInfo()
+        {
+            return base.GetInfo();
+        }
+        public override double GetDailyEnergyUsage()
+        {
+            return PowerConsumptionKWh;
+        }
     }
 }

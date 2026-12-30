@@ -4,11 +4,10 @@ using System.Text;
 
 namespace TheSmartHomeLexNet2026.Appliances
 {
-    internal class CoffeeMachine
+    internal class CoffeeMachine : Appliance
     {
         private int _cupsPerBrew;
         private const double PowerConsumptionKWh = 0.3;
-        public string Brand { get; init; }
         public int CupsPerBrew
         {
             get
@@ -25,25 +24,28 @@ namespace TheSmartHomeLexNet2026.Appliances
             }
         }
 
-        public CoffeeMachine(string brand, int cupsPerBrew)
+        public CoffeeMachine(string brand, string room, int cupsPerBrew) : base(brand, room)
         {
-            Brand = brand;
             CupsPerBrew = cupsPerBrew;
         }
 
-        public void TurnOn()
+        public override void TurnOn()
         {
+            base.TurnOn();
             Console.WriteLine($"Coffee machine {Brand}: start brewing");
-        }
-
-        public void TurnOff()
-        {
-            Console.WriteLine($"Coffee machine {Brand}: Stopped brewing");
         }
 
         public void PrintBrewingEnergy()
         {
             Console.WriteLine($"Coffee machine {Brand}: Power consumption is {PowerConsumptionKWh} kWh");
+        }
+        public override string GetInfo()
+        {
+            return base.GetInfo();
+        }
+        public override double GetDailyEnergyUsage()
+        {
+            return PowerConsumptionKWh;
         }
     }
 }
